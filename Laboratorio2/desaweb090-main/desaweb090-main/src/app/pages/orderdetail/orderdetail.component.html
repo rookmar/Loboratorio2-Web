@@ -1,0 +1,31 @@
+<p>orderdetail works!</p>
+<h2 mat-dialog-title>Nueva Orden</h2>
+
+<div mat-dialog-content>
+  <form [formGroup]="orderForm">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Persona</mat-label>
+      <mat-select formControlName="personId">
+        <mat-option *ngFor="let p of persons" [value]="p.id">
+          {{ p.firstName }} {{ p.lastName }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="orderForm.get('personId')?.hasError('required')">
+        Selecciona una persona
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100 mt-3">
+      <mat-label>Fecha</mat-label>
+      <input matInput type="date" formControlName="orderDate">
+      <mat-error *ngIf="orderForm.get('orderDate')?.hasError('required')">
+        Ingresa la fecha
+      </mat-error>
+    </mat-form-field>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="save()">Guardar</button>
+</div>

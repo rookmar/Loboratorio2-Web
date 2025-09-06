@@ -1,0 +1,27 @@
+
+<h2 mat-dialog-title>{{ data ? 'Editar Orden' : 'Nueva Orden' }}</h2>
+<mat-dialog-content [formGroup]="orderForm" class="w-100">
+
+  <mat-form-field appearance="outline" class="w-100 mb-3">
+    <mat-label>Persona</mat-label>
+    <mat-select formControlName="personId" required>
+      <mat-option *ngFor="let p of persons" [value]="p.id">
+        {{ p.firstName }} {{ p.lastName }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+
+  <mat-form-field appearance="outline" class="w-100 mb-3">
+    <mat-label>Número de Orden</mat-label>
+    <input matInput formControlName="number" placeholder="Ej. 1001" required>
+  </mat-form-field>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="save()" [disabled]="orderForm.invalid">
+    {{ data ? 'Actualizar' : 'Guardar' }}
+  </button>
+</mat-dialog-actions>
